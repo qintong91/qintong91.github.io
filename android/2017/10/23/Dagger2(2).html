@@ -10,7 +10,7 @@
   <meta name="description" content="在上一篇文章(http://www.jianshu.com/p/f56d5b7e8b4d)中，我们接触到了Dagger2的基本用法。然而在实际Android开发当中，还会有更进一步的需求：需要有多个不同生命周期的多个Component，例如，有些依赖图是全局单例的，而有些依赖图会与Activity/Fragmen...">
 
   <link rel="stylesheet" href="/assets/main.css">
-  <link rel="canonical" href="http://localhost:4000/android/2017/10/23/Dagger2(2).html">
+  <link rel="canonical" href="https://qintongis.me/android/2017/10/23/Dagger2(2).html">
   <link rel="alternate" type="application/rss+xml" title="QinTong Blog" href="/feed.xml">
   
   
@@ -256,11 +256,11 @@ Scope的注解具体用法如下：<br />
 
 <h3 id="4-用多个component组织你的android应用">4. 用多个Component组织你的Android应用</h3>
 <p>前面几部分中，我们介绍了如何创建多个Component/subComponent并使其获得其他Component的依赖。这就为我们在应用中用多个Component组织组织应用提供了条件。文章http://frogermcs.github.io/dependency-injection-with-dagger-2-custom-scopes/ 提供了一个常用的思路：我们大概需要三个Component：AppComponent，UserComponent，ActivityComponent，如下：
-<img src="http://upload-images.jianshu.io/upload_images/3535590-ae4a533a387487da.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="摘自http://frogermcs.github.io/dependency-injection-with-dagger-2-custom-scopes/" /></p>
+<img src="https://qintongis.me/assets/archive/3535590-ae4a533a387487da.webp" alt="摘自http://frogermcs.github.io/dependency-injection-with-dagger-2-custom-scopes/" /></p>
 
 <p>上文介绍了，各个Component要有自己的Scope且不能相同，所以这几个Component对应的Scope分别为@Singleton ，@UserScop，@ActivityScope。也就是说，依赖在对应的Component生命周期(同个Component中)中都是单例的。而三个Component的生命周期都不同：AppComponent为应用全局单例的，UserComponent的生命周期对应了用户登录的生命周期(从用户登录一个账户到用户退出登录)，ActivityComponent对应了每个Activity的生命周期，如下：</p>
 
-<p><img src="http://upload-images.jianshu.io/upload_images/3535590-5287d0835bd38933.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Scopes lifecycle  摘自http://frogermcs.github.io/dependency-injection-with-dagger-2-custom-scopes/" />
+<p><img src="https://qintongis.me/assets/archive/3535590-5287d0835bd38933.webp" alt="Scopes lifecycle  摘自http://frogermcs.github.io/dependency-injection-with-dagger-2-custom-scopes/" />
 在具体代码中，我们通过控制Component对象的生命周期来控制依赖图的周期，以UserComponent为例，在用户登录时候创建UserComponent实例，期间一直用该实例为相关类注入依赖，当其退出时候将UserComponent实例设为空，下次登录时候重新创建个UserComponent，大致如下：</p>
 <div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">public</span> <span class="kd">class</span> <span class="nc">MyApplication</span> <span class="kd">extends</span> <span class="n">Application</span> <span class="o">{</span>
       <span class="o">...</span>

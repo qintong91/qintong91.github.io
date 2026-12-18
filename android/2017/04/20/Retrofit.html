@@ -10,7 +10,7 @@
   <meta name="description" content="Retrofit是Square出品的Android Http请求框架，是基于Okhttp的(Okhttp也是该机构搞的)。Retrofit经历了从1.x版本到2.x版本,是构造REST风格的HTTP客户端的利器。">
 
   <link rel="stylesheet" href="/assets/main.css">
-  <link rel="canonical" href="http://localhost:4000/android/2017/04/20/Retrofit.html">
+  <link rel="canonical" href="https://qintongis.me/android/2017/04/20/Retrofit.html">
   <link rel="alternate" type="application/rss+xml" title="QinTong Blog" href="/feed.xml">
   
   
@@ -173,12 +173,12 @@
 <p>首先，Retrofit相对与以前的HTTP请求方式，如HttpURLConnection和OkHttpClient有很大优势。首先对于url构造和请求实体构造等过程，HttpURLConnection或OkHttpClient还需要手动拼接url，还需要手动对上传或返回的数据流进行操作。如果想进行解析，还需要自己再去手动引入一些解析框架如Gson等。此外，还需要用异步控制的方案或者框架如AyncTask/handler/Rxjava等，手动再与网络请求进行耦合。如果设计不当，会导致这几个框架之间耦合较大，导致如果有一天想替换掉某一部分(比如想用Rxjava替换Call或Gson替换Jackson)会很困难。
 Retrofit在这几个方面都比较有优势：首先在构造HTTP请求时，我们只需要去构造接口的方法，框架会帮我们去实现这些方法。按规则去构造url，指定请求参数。可以直接用解析框架生成请求实体或解析结果。得到想要的异步请求的对象(Call/RxJava/RxJava2/guava/CompletableFuture)。请求构造更方便，同时与解析框架和异步请求框架解耦(通过Retrofit.addxxxFactory指定用不同的框架)，可以更便捷的替换不同的解析框架或者异步框架。
 此外，性能上，由于Retrofit是基于OkHttp的，所以其继承了OkHttp的优秀性能。OkHttp使用<a href="https://goo.gl/F7rG1V">Okio</a>来大大简化数据的访问与存储，<a href="https://goo.gl/F7rG1V">Okio</a>是一个增强 java.io 和 java.nio的库。所以Retrofit性能和AsyncTask和Volley比还是很快。下面是网上找的性能对比图，仅供参考，侵删。
-<img src="http://upload-images.jianshu.io/upload_images/3535590-303932c4d4295759.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Paste_Image.png" /></p>
+<img src="https://qintongis.me/assets/archive/3535590-303932c4d4295759.webp" alt="Paste_Image.png" /></p>
 
 <h3 id="3源码分析">3.源码分析</h3>
 <p>下图是摘自http://www.jianshu.com/p/45cb536be2f4
 可以作为参考，也并不完全认同(如外观模式本人认为体现的并不充分)。 侵删。
-<img src="http://upload-images.jianshu.io/upload_images/3535590-e8cdafa3c0fe225d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="625299-29a632638d9f518f.png" /></p>
+<img src="https://qintongis.me/assets/archive/3535590-e8cdafa3c0fe225d.webp" alt="625299-29a632638d9f518f.png" /></p>
 
 <p>(1).Retrofit
 我们先从Retrofit类中的代码开始分析。

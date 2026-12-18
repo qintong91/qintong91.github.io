@@ -10,7 +10,7 @@
   <meta name="description" content="dagger2是用于进行依赖注入的框架。dagger1由square开发，而现在dagger2由google继续开发和维护。在google出的几个Android架构示例(https://github.com/googlesamples/android-architecture/tree/todo-mvp-dagg...">
 
   <link rel="stylesheet" href="/assets/main.css">
-  <link rel="canonical" href="http://localhost:4000/android/2017/09/24/Dagger2(1).html">
+  <link rel="canonical" href="https://qintongis.me/android/2017/09/24/Dagger2(1).html">
   <link rel="alternate" type="application/rss+xml" title="QinTong Blog" href="/feed.xml">
   
   
@@ -111,7 +111,7 @@
 
 <p>值得注意的是，JSR-330并没有规范注入器，也就是说用不同的注入框架时，上述代码可以做到基本一致，都是符合JSR-330规范的，而不同框架注入器实现方式不同。</p>
 <h4 id="3dagger2的基本结构">3.dagger2的基本结构</h4>
-<p><img src="http://upload-images.jianshu.io/upload_images/3535590-078936ae894c3fa5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Dagger Injections Overview" />
+<p><img src="https://qintongis.me/assets/archive/3535590-078936ae894c3fa5.webp" alt="Dagger Injections Overview" />
 (图摘自https://github.com/codepath/android_guides/wiki/Dependency-Injection-with-Dagger-2)
 使用dagger2进行依赖注入时，整个依赖关系如图。在dagger2中Component便是注入器，它维护了依赖图并向其他对象注入依赖。依赖图中的对象由Module提供，或是通过构造方法注入来获得，一些具体细节将在稍后介绍。</p>
 <h4 id="4用dagger2向类注入依赖">4.用Dagger2向类注入依赖</h4>
