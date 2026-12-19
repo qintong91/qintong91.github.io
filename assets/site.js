@@ -142,11 +142,38 @@
     modeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const mode = btn.dataset.mode;
-        modeBtns.forEach((x) => x.classList.toggle("active", x === btn));
+        if (!mode) return;
+        modeBtns.forEach((x) => {
+          if (x.dataset.mode) x.classList.toggle("active", x === btn);
+        });
         if (videoPane) videoPane.classList.toggle("hidden", mode !== "video");
         if (slidesPane) slidesPane.classList.toggle("hidden", mode !== "slides");
         if (mode !== "video" && videoEl && !videoEl.paused) videoEl.pause();
+        if (window.umami && typeof window.umami.track === "function") {
+          window.umami.track("media-mode-switch", { mode, path: location.pathname });
+        }
       });
     });
   }
+
+  // Umami custom event hooks (active automatically once Umami Cloud script is injected)
+  function trackEvent(name, data) {
+    if (window.umami && typeof window.umami.track === "function") {
+      window.umami.track(name, data);
+    }
+  }
+  const trackedVideo = document.querySelector("#paneVideo video");
+  if (trackedVideo) {
+    let playTracked = false;
+    trackedVideo.addEventListener("play", () => {
+      if (playTracked) return;
+      playTracked = true;
+      trackEvent("video-play", { path: location.pathname });
+    });
+  }
+  document.querySelectorAll('a[href$="interactive.html"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      trackEvent("interactive-open", { path: location.pathname });
+    });
+  });
 })();
