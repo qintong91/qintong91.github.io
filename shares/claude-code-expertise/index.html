@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthropic 分析 40 万场 Claude Code 会话：人与 AI 如何分工 · qintongis.me</title>
+  <meta name="description" content="Anthropic 这篇研究观察约 40 万场 Claude Code 交互式会话：人们具体在做什么、人与 Agent 分别决定什么，以及一场会话如何算成功。 样本覆盖 2025 年 10 月到 2026 年 4 月、约 23.5 万名用户。包括 CLI、Claude.ai 和 ">
+  <link rel="canonical" href="https://qintongis.me/shares/claude-code-expertise/">
+  <link rel="alternate" type="application/rss+xml" title="qintongis.me" href="/feed.xml">
+  <meta property="og:title" content="Anthropic 分析 40 万场 Claude Code 会话：人与 AI 如何分工 · qintongis.me">
+  <meta property="og:description" content="Anthropic 这篇研究观察约 40 万场 Claude Code 交互式会话：人们具体在做什么、人与 Agent 分别决定什么，以及一场会话如何算成功。 样本覆盖 2025 年 10 月到 2026 年 4 月、约 23.5 万名用户。包括 CLI、Claude.ai 和 ">
+  <meta property="og:image" content="https://qintongis.me/assets/shares/claude-code-expertise/cover.jpg">
+  <meta property="og:url" content="https://qintongis.me/shares/claude-code-expertise/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="monogram">QT</span>
+        <span class="brand-meta">
+          <span class="brand-domain">qintongis.me</span>
+          <span class="brand-sub">公开分享与内容库</span>
+        </span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="nav" aria-label="主导航">
+          <a class="nav-link active" href="/">全部内容</a>
+          <a class="nav-link " href="/archive/">早期博客</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">☾</button>
+      </div>
+    </header>
+
+    
+    <main>
+      <div class="breadcrumb">
+        <a class="back-link" href="/">← 返回全部内容</a>
+        <span class="tag">2026-08-08</span>
+      </div>
+
+      <header class="detail-header">
+        <div class="detail-meta">
+          <span class="tag tag-primary">AI 前沿</span>
+          <span class="tag">10P 图文</span>
+          
+        </div>
+        <h1 class="detail-title">Anthropic 分析 40 万场 Claude Code 会话：人与 AI 如何分工</h1>
+      </header>
+
+      <section class="media-card">
+        
+        
+        
+        <div id="paneSlides" class="carousel-stage ">
+          <div id="carouselRoot" class="carousel-viewport" data-slides='["/assets/shares/claude-code-expertise/01.jpg", "/assets/shares/claude-code-expertise/02.jpg", "/assets/shares/claude-code-expertise/03.jpg", "/assets/shares/claude-code-expertise/04.jpg", "/assets/shares/claude-code-expertise/05.jpg", "/assets/shares/claude-code-expertise/06.jpg", "/assets/shares/claude-code-expertise/07.jpg", "/assets/shares/claude-code-expertise/08.jpg", "/assets/shares/claude-code-expertise/09.jpg", "/assets/shares/claude-code-expertise/10.jpg"]'>
+            <div class="carousel-img-wrap" title="点击放大查看">
+              <img id="carouselMainImg" src="/assets/shares/claude-code-expertise/01.jpg" alt="Anthropic 分析 40 万场 Claude Code 会话：人与 AI 如何分工">
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <button class="c-btn" id="carouselPrev" type="button">← 上一页</button>
+            <span class="c-counter" id="carouselCounter">1 / 10</span>
+            <button class="c-btn" id="carouselNext" type="button">下一页 →</button>
+          </div>
+          <div class="thumb-strip">
+            <button class="thumb-item active" type="button" aria-label="第 1 页"><img src="/assets/shares/claude-code-expertise/01.jpg" alt="第 1 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 2 页"><img src="/assets/shares/claude-code-expertise/02.jpg" alt="第 2 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 3 页"><img src="/assets/shares/claude-code-expertise/03.jpg" alt="第 3 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 4 页"><img src="/assets/shares/claude-code-expertise/04.jpg" alt="第 4 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 5 页"><img src="/assets/shares/claude-code-expertise/05.jpg" alt="第 5 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 6 页"><img src="/assets/shares/claude-code-expertise/06.jpg" alt="第 6 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 7 页"><img src="/assets/shares/claude-code-expertise/07.jpg" alt="第 7 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 8 页"><img src="/assets/shares/claude-code-expertise/08.jpg" alt="第 8 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 9 页"><img src="/assets/shares/claude-code-expertise/09.jpg" alt="第 9 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 10 页"><img src="/assets/shares/claude-code-expertise/10.jpg" alt="第 10 页" loading="lazy"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose-card">
+        <h2>内容说明</h2>
+        <div class="prose">
+          <p>Anthropic 这篇研究观察约 40 万场 Claude Code 交互式会话：人们具体在做什么、人与 Agent 分别决定什么，以及一场会话如何算成功。</p>
+<p>样本覆盖 2025 年 10 月到 2026 年 4 月、约 23.5 万名用户。包括 CLI、Claude.ai 和 Claude Code 桌面端里的交互式会话。</p>
+<p>先看工作本身。构建新内容和修复问题仍是最大的两类，但运行软件、理解系统、规划变更、数据分析和文档沟通已经占了很大部分。七个月里，用于修复代码的会话占比从约三分之一降至 19%；运行软件以及分析、文档类工作则明显增加。研究看到的不是“只让 AI 生成代码”，而是更完整的技术工作流正在被交给 Agent 协作完成。</p>
+<p>这类协作里，分工也很清楚：人更多决定“做什么”——目标、路径、完成标准；Claude 更多决定“怎么做”——读哪些文件、修改哪些代码、运行哪些命令。平均来看，人做约 70% 的规划决策，Claude 做约 80% 的执行决策。</p>
+<p>文章最值得注意的一点，是它把“专业能力”定义为当前任务的领域理解，而不是职位、学历或是否会编程。研究看三个信号：用户能否把方向说具体、是否提出针对性的验证要求、以及能否发现或纠正 Claude 的错误。</p>
+<p>所以，一个第一次处理 Rust 的资深工程师，在 Rust 任务上仍可能是新手；一个没学过 Python、但说得清月末对账规则并能抓住边界错误的会计，在这项任务上反而可能是专家。论文的意思并不是“提示词越花哨越好”，而是用户是否能把工作中的规则、约束和验收标准带进会话。</p>
+<p>在这组数据里，任务专业能力越高，Claude 每条指令完成的工作越多：新手会话中，每条提示词平均触发约 5 个动作、约 600 个词输出；专家会话约为 12 个动作、3,200 个词。控制工作类型、任务价值、月份、职业和模型后，专业能力每升一级，动作数约增加 9%，输出约增加 13%。</p>
+<p>专业能力也与成功、以及恢复(指遇到错误反复尝试后，最后还能把任务完成)有关。按最严格的“验证成功”口径，新手会话约 15% 成功，达到中等水平及以上后约为 28%–33%。即使会话里已经出现报错、测试失败或反复尝试，专家会话最终获得验证成功的比例约为 15%，新手约为 4%。不过，最大的提升发生在“新手到中等水平”之间；中等水平和专家之间的差距较小。</p>
+<p>这里的“验证成功”并不只是模型读完对话后觉得任务完成。它要求任务被判定为成功，同时至少有一个强的可验证信号，例如匹配的提交或 PR、测试通过、命令结果，或用户明确确认。这个区分很重要：会话看起来完成，不等于已经有证据证明完成。</p>
+<p>职业背景的差距反而没有想象中大。在确实新增或修改了代码的会话中，软件与数学职业的验证成功率为 34%；最大的其他职业群体大多在 27%–37% 之间。研究没有说编程背景不重要，而是提示：当用户能清楚描述领域问题并进行验证时，传统“会不会写代码”不再是唯一的关键变量。</p>
+<p>研究还用自由职业岗位的公开价格，粗略估算任务价值的相对变化。七个月间，平均会话的估算价值上升约 27%。这不是实际收入，也不能直接理解成代码上线或商业价值；它更像一个信号：Claude Code 正被用于更完整、也可能更高价值的工作。</p>
+<p>这仍是一项早期观察。报告看不到代码后来有没有真正上线、被长期使用或创造商业结果；会话分类也依赖模型阅读转录文本。更稳妥的理解是：在当前的代理式编程里，AI 承担越来越多执行，而人对问题、规则和验收的理解，仍是协作结果的重要输入。</p>
+        </div>
+      </section>
+
+      <section class="prose-card">
+        <h2>原始出处</h2>
+        <ul class="source-list">
+          <li><span>Anthropic Agentic Coding 研究报告（40 万场 Claude Code 会话分析）</span></li>
+        </ul>
+      </section>
+
+      
+      <nav class="pager" aria-label="上下篇">
+        <a class="pager-card" href="/shares/deepseek-harness/"><span class="pager-label">← 上一篇</span><span class="pager-title">看懂 DeepSeek Harness：Agent 的能力不只来自模型</span></a>
+        <a class="pager-card" href="/shares/liang-wenfeng-notes/"><span class="pager-label">下一篇 →</span><span class="pager-title">梁文锋 4 小时交流会：他如何布局 AGI？</span></a>
+      </nav>
+    
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-label="放大预览">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    
+
+    <footer class="footer">
+      <span>qintongis.me</span>
+      <div class="footer-links">
+        <a href="/">全部内容</a>
+        <a href="/archive/">早期博客</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

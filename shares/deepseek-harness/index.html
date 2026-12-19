@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>看懂 DeepSeek Harness：Agent 的能力不只来自模型 · qintongis.me</title>
+  <meta name="description" content="最近读了一篇 DeepSeek Harness 的源码分析，最打动我的不是“又多了一个 Agent 框架”，而是它把 Agent 当作一个可以持续演化的运行系统来设计。 一个 Agent 的真实能力，不只是模型本身，而是： 模型 × Harness × 工具环境 × 推理预算。 ">
+  <link rel="canonical" href="https://qintongis.me/shares/deepseek-harness/">
+  <link rel="alternate" type="application/rss+xml" title="qintongis.me" href="/feed.xml">
+  <meta property="og:title" content="看懂 DeepSeek Harness：Agent 的能力不只来自模型 · qintongis.me">
+  <meta property="og:description" content="最近读了一篇 DeepSeek Harness 的源码分析，最打动我的不是“又多了一个 Agent 框架”，而是它把 Agent 当作一个可以持续演化的运行系统来设计。 一个 Agent 的真实能力，不只是模型本身，而是： 模型 × Harness × 工具环境 × 推理预算。 ">
+  <meta property="og:image" content="https://qintongis.me/assets/shares/deepseek-harness/cover.jpg">
+  <meta property="og:url" content="https://qintongis.me/shares/deepseek-harness/">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="monogram">QT</span>
+        <span class="brand-meta">
+          <span class="brand-domain">qintongis.me</span>
+          <span class="brand-sub">公开分享与内容库</span>
+        </span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="nav" aria-label="主导航">
+          <a class="nav-link active" href="/">全部内容</a>
+          <a class="nav-link " href="/archive/">早期博客</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换明暗主题">☾</button>
+      </div>
+    </header>
+
+    
+    <main>
+      <div class="breadcrumb">
+        <a class="back-link" href="/">← 返回全部内容</a>
+        <span class="tag">2026-08-18</span>
+      </div>
+
+      <header class="detail-header">
+        <div class="detail-meta">
+          <span class="tag tag-primary">AI 前沿</span>
+          <span class="tag">8P 图文</span>
+          
+        </div>
+        <h1 class="detail-title">看懂 DeepSeek Harness：Agent 的能力不只来自模型</h1>
+      </header>
+
+      <section class="media-card">
+        
+        
+        
+        <div id="paneSlides" class="carousel-stage ">
+          <div id="carouselRoot" class="carousel-viewport" data-slides='["/assets/shares/deepseek-harness/01.jpg", "/assets/shares/deepseek-harness/02.jpg", "/assets/shares/deepseek-harness/03.jpg", "/assets/shares/deepseek-harness/04.jpg", "/assets/shares/deepseek-harness/05.jpg", "/assets/shares/deepseek-harness/06.jpg", "/assets/shares/deepseek-harness/07.jpg", "/assets/shares/deepseek-harness/08.jpg"]'>
+            <div class="carousel-img-wrap" title="点击放大查看">
+              <img id="carouselMainImg" src="/assets/shares/deepseek-harness/01.jpg" alt="看懂 DeepSeek Harness：Agent 的能力不只来自模型">
+            </div>
+          </div>
+          <div class="carousel-nav">
+            <button class="c-btn" id="carouselPrev" type="button">← 上一页</button>
+            <span class="c-counter" id="carouselCounter">1 / 8</span>
+            <button class="c-btn" id="carouselNext" type="button">下一页 →</button>
+          </div>
+          <div class="thumb-strip">
+            <button class="thumb-item active" type="button" aria-label="第 1 页"><img src="/assets/shares/deepseek-harness/01.jpg" alt="第 1 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 2 页"><img src="/assets/shares/deepseek-harness/02.jpg" alt="第 2 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 3 页"><img src="/assets/shares/deepseek-harness/03.jpg" alt="第 3 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 4 页"><img src="/assets/shares/deepseek-harness/04.jpg" alt="第 4 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 5 页"><img src="/assets/shares/deepseek-harness/05.jpg" alt="第 5 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 6 页"><img src="/assets/shares/deepseek-harness/06.jpg" alt="第 6 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 7 页"><img src="/assets/shares/deepseek-harness/07.jpg" alt="第 7 页" loading="lazy"></button>
+<button class="thumb-item " type="button" aria-label="第 8 页"><img src="/assets/shares/deepseek-harness/08.jpg" alt="第 8 页" loading="lazy"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose-card">
+        <h2>内容说明</h2>
+        <div class="prose">
+          <p>最近读了一篇 DeepSeek Harness 的源码分析，最打动我的不是“又多了一个 Agent 框架”，而是它把 Agent 当作一个可以持续演化的运行系统来设计。</p>
+<p>一个 Agent 的真实能力，不只是模型本身，而是：</p>
+<p>模型 × Harness × 工具环境 × 推理预算。</p>
+<p>这篇代码分析里，我提炼了 6 个理解 Harness 的关键词：</p>
+<ul>
+<li>配置先于运行：Profile、Bundle、Patch、Loader 把能力组装成运行时。</li>
+<li>插件不只是工具：模型、会话、权限、持久化、UI 都可以是能力接缝。</li>
+<li>事实与视图分离：Event Log 记录发生过什么，Surface 决定模型下一步看见什么。</li>
+<li>用户介入要有语义：followup、steer、inject 不是同一个“发消息”。</li>
+<li>多 Agent 要分层：委派、编排、后台任务分别治理。</li>
+<li>和 Codex 的差别，不是“谁更强”，而是二次开发时谁负责什么边界。</li>
+</ul>
+<p>我的理解是：模型会越来越快地更新，工具也会不断替换；真正值得沉淀的，是一个 Harness 是否能把能力组合清楚、把过程记录完整、把运行边界控制好。</p>
+<p>你更在意 Agent 的哪一层：模型能力、工具接入，还是会话/工作流/权限这些运行时设计？</p>
+        </div>
+      </section>
+
+      <section class="prose-card">
+        <h2>原始出处</h2>
+        <ul class="source-list">
+          <li><span>DeepSeek Harness 源码结构设计分析笔记</span></li>
+        </ul>
+      </section>
+
+      
+      <nav class="pager" aria-label="上下篇">
+        <a class="pager-card" href="/shares/pop-mart-2026-h1/"><span class="pager-label">← 上一篇</span><span class="pager-title">泡泡玛特 2026 H1 财报：从爆款增长进入运营验证期</span></a>
+        <a class="pager-card" href="/shares/claude-code-expertise/"><span class="pager-label">下一篇 →</span><span class="pager-title">Anthropic 分析 40 万场 Claude Code 会话：人与 AI 如何分工</span></a>
+      </nav>
+    
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-label="放大预览">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    
+
+    <footer class="footer">
+      <span>qintongis.me</span>
+      <div class="footer-links">
+        <a href="/">全部内容</a>
+        <a href="/archive/">早期博客</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
